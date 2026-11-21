@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   return {
-    title: project ? `${project.title} — Deepanshi Agarwal` : "Project not found",
+    title: project ? project.title : "Project not found",
   };
 }
 

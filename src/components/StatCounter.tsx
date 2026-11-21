@@ -16,11 +16,13 @@ export default function StatCounter({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-40px" });
-  const [display, setDisplay] = useState(0);
+  // Starts at the real value (not 0) so SSR output, no-JS clients, crawlers, and any
+  // edge case where isInView never fires all still show the correct number. The
+  // count-up below is a pure visual enhancement layered on top of that.
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     if (!isInView) return;
-
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setDisplay(value);
       return;
