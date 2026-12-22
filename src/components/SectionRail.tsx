@@ -3,13 +3,14 @@
 import { usePathname } from "next/navigation";
 import { useActiveSection } from "@/hooks/useActiveSection";
 
-const sectionIds = ["home", "projects", "about", "contact"];
 const sections = [
   { id: "home", label: "Home" },
   { id: "projects", label: "Projects" },
+  { id: "approach", label: "Approach" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
+const sectionIds = sections.map((section) => section.id);
 
 export default function SectionRail() {
   const pathname = usePathname();
@@ -21,7 +22,10 @@ export default function SectionRail() {
   return (
     <nav
       aria-label="Section navigation"
-      className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-5 lg:flex"
+      // Only shown once the screen is wide enough for the rail to sit beside the content
+      // column rather than on top of it. The difference blend keeps it visible over both
+      // the dark page and the light project index.
+      className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-5 mix-blend-difference min-[1440px]:flex"
     >
       {sections.map((section) => {
         const active = activeId === section.id;

@@ -27,6 +27,13 @@ export type Flowchart = {
   clusters?: FlowCluster[];
 };
 
+export type CaseStudyStep = {
+  number: string;
+  label: string;
+  heading: string;
+  body: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -38,6 +45,7 @@ export type Project = {
   image?: string;
   featured?: boolean;
   flowchart?: Flowchart;
+  caseStudy?: CaseStudyStep[];
 };
 
 // Shared cluster palette, reused across every project's diagram.
@@ -117,15 +125,48 @@ export const projects: Project[] = [
     liveUrl: "https://crop-mind-chatbot-ten.vercel.app",
     image: "/project-images/cropmind-chatbot.jpg",
     featured: true,
+    caseStudy: [
+      {
+        number: "01",
+        label: "Problem",
+        heading: "Farming decisions live in three separate places.",
+        body: "Soil conditions, market prices, and crop-health signs each live in their own silo — a sensor reading here, a mandi price sheet there, a symptom you can only describe in words. A farmer deciding what to plant, when to irrigate, or whether a crop is diseased has to mentally combine all three, with no single place that already does it for them.",
+      },
+      {
+        number: "02",
+        label: "Role",
+        heading: "What I built.",
+        body: "The project spans a React/Vite frontend, an Express 5 API, a MongoDB data layer, authentication, and the Gemini integration. It was a solo project: I built every layer myself. I used AI coding tools for parts of the code and wrote the rest by hand.",
+      },
+      {
+        number: "03",
+        label: "Approach",
+        heading: "One dashboard, three data sources, one model to reason over them.",
+        body: "A crop registry (CRUD, MongoDB-backed) anchors what's actually planted. A live telemetry dashboard overlays soil-sensor readings with APMC mandi price sparklines, so a price trend and a soil reading sit side by side instead of in different apps. An AI agronomist flow takes a described symptom and returns a diagnosis via Gemini, and a floating chat assistant handles open-ended questions on top of all of it. Auth is JWT plus Google OAuth, with a sandbox fallback so the app runs locally without needing real OAuth credentials during development.",
+      },
+      {
+        number: "04",
+        label: "Result",
+        heading: "Deployed and publicly demoable.",
+        body: "The app is live and link-shareable (see the Live Demo button above), not just a local build or screenshots. I submitted it as my project for the AI-Assisted Full Stack Web Development internship at the Technology Business Incubator, Graphic Era University, and received a letter of completion. Testing so far has been manual: I asked it questions myself and read the answers. There is no scored evaluation yet.",
+      },
+      {
+        number: "05",
+        label: "Next",
+        heading: "A proper evaluation.",
+        body: "The next step is to test it properly: a fixed set of farming questions, each answer scored for correctness, so the manual spot checks become a result I can report and compare against later versions.",
+      },
+    ],
   },
   {
     slug: "conceptarium",
     title: "Conceptarium",
     summary:
-      "28 interactive 3D visualizations that turn hard-to-imagine engineering, CS, math, and physics concepts into things you can drag and click.",
+      "58 interactive 3D visualizations that turn hard-to-imagine engineering, CS, math, and physics concepts into things you can drag and click.",
     description:
-      "A planetarium for engineering concepts, built for B.Tech and BCA students: 28 interactive 3D models covering orthographic projection, development of surfaces, beam diagrams, Fourier series, eigenvectors, 3D transformations, gradient descent, data structures (BST/AVL, heaps, B+ trees, hashing), sorting, CPU scheduling, electric fields, wave interference, projectile motion, logic gates, flip-flops, recursion, binary search, SHM, perceptrons, and page replacement — each one you can drag, click, or edit numbers on directly, not just watch. Hidden-line removal in the engineering-drawing views is computed geometrically (feature + silhouette edges, visibility decided by ray-casting toward the viewer), not hand-drawn. Every concept ends with a two-question self-check quiz, and a home page tracks what you've explored and mastered in localStorage. The underlying logic — the eigen-solver, optimizers, beam solver, Fourier series, sorts, CPU schedulers, and field solver — is written as pure, dependency-free functions that return animation frames, and is unit-tested with Node's built-in test runner against textbook formulas and finite differences, completely separate from the Three.js rendering. No framework or bundler: plain ES modules and Three.js from a CDN, deployable to GitHub Pages as-is. The landing page's aurora hero and glass search bar take inspiration from feedplane.com.",
+      "A planetarium for engineering concepts, built for B.Tech and BCA students: 58 interactive 3D models covering orthographic projection, development of surfaces, beam diagrams, Fourier series, eigenvectors, 3D transformations, gradient descent, data structures (BST/AVL, heaps, B+ trees, hashing), sorting, CPU scheduling, electric fields, wave interference, projectile motion, logic gates, flip-flops, recursion, binary search, SHM, perceptrons, and page replacement — each one you can drag, click, or edit numbers on directly, not just watch. Hidden-line removal in the engineering-drawing views is computed geometrically (feature + silhouette edges, visibility decided by ray-casting toward the viewer), not hand-drawn. Every concept ends with a two-question self-check quiz, and a home page tracks what you've explored and mastered in localStorage. The underlying logic — the eigen-solver, optimizers, beam solver, Fourier series, sorts, CPU schedulers, and field solver — is written as pure, dependency-free functions that return animation frames, and is unit-tested with Node's built-in test runner against textbook formulas and finite differences, completely separate from the Three.js rendering. No framework or bundler: plain ES modules and Three.js from a CDN, deployable to GitHub Pages as-is. The landing page's aurora hero and glass search bar take inspiration from feedplane.com.",
     techStack: ["JavaScript", "Three.js", "ES Modules", "Node test runner"],
+    liveUrl: "https://deepanshi-code.github.io/Conceptarium/",
     flowchart: {
       nodes: [
         { id: "start", label: "Pick a concept", detail: "Search, concept-sky, or catalog", shape: "start" },
@@ -312,6 +353,7 @@ export const projects: Project[] = [
     description:
       "A React Native (Expo) app for colleges and schools: people report items they've lost or found, and the app ranks possible matches by keyword overlap, location, and date proximity — transparent and rule-based rather than a black-box model. Only institutional email domains can sign up, verified with an emailed 6-digit code. A claimant has to describe a detail that isn't in the post before contact details are shared, and email/phone are only revealed after the original poster approves. The backend is Node.js 22 and Express 5 with JWT auth and SQLite (via Node's built-in node:sqlite, no native build step), and photo uploads go through Multer. Solo project, working prototype — not yet deployed.",
     techStack: ["React Native", "Expo", "Node.js", "Express 5", "SQLite"],
+    liveUrl: "https://lostfound-mobile.vercel.app/",
     flowchart: {
       nodes: [
         { id: "start", label: "User signs up", shape: "start" },

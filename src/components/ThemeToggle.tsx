@@ -5,12 +5,15 @@ import { useEffect, useState } from "react";
 type Theme = "default" | "coral";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("default");
-
-  useEffect(() => {
-    const stored = document.documentElement.getAttribute("data-theme");
-    if (stored === "coral") setTheme("coral");
-  }, []);
+  // The saved theme is applied to <html> by an inline script before React starts (see
+  // layout.tsx), so read it from there. The server cannot know it and renders the default,
+  // hence suppressHydrationWarning on the button below.
+  const [theme, setTheme] = useState<Theme>(() =>
+    typeof document !== "undefined" &&
+    document.documentElement.getAttribute("data-theme") === "coral"
+      ? "coral"
+      : "default",
+  );
 
   useEffect(() => {
     if (theme === "coral") {
@@ -30,7 +33,8 @@ export default function ThemeToggle() {
       type="button"
       onClick={() => setTheme((t) => (t === "default" ? "coral" : "default"))}
       aria-label="Toggle color theme"
-      title={theme === "default" ? "Switch to Steel & Coral theme" : "Switch to Rose & Cerulean theme"}
+      suppressHydrationWarning
+      title={theme === "default" ? "Switch to Steel & Coral theme" : "Switch to Monochrome theme"}
       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-surface-border transition-colors hover:border-accent"
     >
       <span className="flex gap-0.5">

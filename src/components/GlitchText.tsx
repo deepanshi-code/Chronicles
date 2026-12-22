@@ -42,10 +42,9 @@ export default function GlitchText({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const duration = 500 + text.length * 45;
-    let frame: number;
-    let startTimeout: ReturnType<typeof setTimeout>;
+    let frame = 0;
 
-    startTimeout = setTimeout(() => {
+    const startTimeout = setTimeout(() => {
       setGlitching(true);
       const start = performance.now();
 
@@ -69,7 +68,6 @@ export default function GlitchText({
       clearTimeout(startTimeout);
       cancelAnimationFrame(frame);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, delay, trigger, playOnMount]);
 
   return (

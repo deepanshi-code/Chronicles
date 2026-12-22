@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
+/* Monochrome: black, white, and one cool slate for the few places that need a second tone.
+   The accent is the foreground white, so an "accent" button is a white pill with black
+   text and an "accent" label is simply white. */
 :root {
   --background: #050505;
   --surface: #0e0e11;
-  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface-border: rgba(255, 255, 255, 0.1);
   --foreground: #f5f3f2;
   --muted: #9b989d;
-  --accent: #ff2d6e;
-  --accent-ink: #1a0509;
-  --accent-2: #2aa9ff;
-  --accent-2-ink: #03111c;
+  --accent: #f5f3f2;
+  --accent-ink: #050505;
+  --accent-2: #93a7ba;
+  --accent-2-ink: #050505;
 }
 
 /* Steel grey / midnight charcoal / coral orange theme */
@@ -47,6 +50,16 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* One keyboard focus ring for every control. It uses the local text colour, so it is
+   light on the dark page and dark on a light surface. Form fields opt out with their
+   own border highlight. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
 }
 
 ::selection {
@@ -140,3 +153,133 @@ body {
   }
 }
 
+
+/* A light surface laid over the dark page (the project sheet, the contact section, the
+   navbar while it floats over either). Redefining the colour variables flips every
+   token-based class inside it, so nothing needs light-mode styles of its own. */
+.surface-light {
+  --background: #f3f1ec;
+  --surface: #e7e4dd;
+  --surface-border: rgba(12, 11, 13, 0.14);
+  --foreground: #0c0b0d;
+  --muted: #57545b;
+  --accent: #0c0b0d;
+  --accent-ink: #f3f1ec;
+  --accent-2: #4d5f70;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* First-visit gate. It covers the page until the visitor presses Enter, then lifts. Once
+   entered in a session it is skipped (see page.tsx), and it is never shown with reduced
+   motion or when scripts are off. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+}
+
+.intro[data-leaving] {
+  pointer-events: none;
+  animation: intro-out 0.7s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+html[data-intro="seen"] .intro {
+  display: none;
+}
+
+/* The Enter button arrives once the bar has finished filling. */
+.intro-enter {
+  opacity: 0;
+  animation: intro-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.5s forwards;
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The page behind the gate must not scroll. Scoped to the one case where the gate is
+   actually on screen: motion allowed, and not yet entered. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-intro="seen"]):has(.intro) {
+    overflow: hidden;
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* The loading bar, drawn as a barcode that fills from the left. */
+.intro-bar {
+  height: 0.9rem;
+  width: 11rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--foreground) 0 1px,
+    transparent 1px 3px,
+    var(--foreground) 3px 6px,
+    transparent 6px 7px,
+    var(--foreground) 7px 8px,
+    transparent 8px 11px
+  );
+  clip-path: inset(0 100% 0 0);
+  animation: intro-bar 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.1s forwards;
+}
+
+@keyframes intro-bar {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin 18s linear infinite;
+}
+
+.spin-fast {
+  animation: spin 3.4s linear infinite reverse;
+}
+
+/* A headline chip's icon being swapped for the next one. */
+.chip-swap {
+  animation: chip-swap 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes chip-swap {
+  from {
+    opacity: 0;
+    transform: translateY(45%) rotate(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+
+  .spin-slow,
+  .spin-fast,
+  .chip-swap {
+    animation: none;
+  }
+}

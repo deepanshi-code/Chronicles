@@ -23,10 +23,8 @@ export default function StatCounter({
 
   useEffect(() => {
     if (!isInView) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDisplay(value);
-      return;
-    }
+    // Reduced motion: leave the real value that is already showing.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const controls = animate(0, value, {
       duration: 1.2,

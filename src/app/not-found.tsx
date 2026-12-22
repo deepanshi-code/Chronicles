@@ -16,7 +16,7 @@ export default function NotFound() {
       <div className="mt-2 flex flex-wrap gap-4 text-sm font-medium">
         <Link
           href="/"
-          className="rounded-full bg-accent px-5 py-2.5 text-accent-ink shadow-[0_8px_24px_-6px_rgba(255,45,110,0.45)] transition-transform hover:scale-105"
+          className="rounded-full bg-accent px-5 py-2.5 text-accent-ink shadow-[0_8px_24px_-8px_color-mix(in_srgb,var(--accent)_45%,transparent)] transition-transform hover:scale-105"
         >
           Back to Home
         </Link>
